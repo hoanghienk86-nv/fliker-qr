@@ -131,7 +131,7 @@ export function initDatabase() {
 
     const classRes = db
       .prepare('INSERT INTO classes (teacher_id, name, grade) VALUES (?, ?, ?)')
-      .run(teacherId, 'Lớp 6A1', 'Khối 6');
+      .run(teacherId, 'Lớp 4D', 'Khối 4');
     const classId = Number(classRes.lastInsertRowid);
 
     const sampleStudents = [
