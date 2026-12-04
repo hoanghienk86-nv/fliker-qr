@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: fliker-qr
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DISABLE_LOCAL_HTTPS
+        value: "true"
+    # Lưu ý: Trên Render gói trả phí có thể gắn Persistent Disk mount tại /var/data
+    # và thêm biến môi trường DATA_DIR=/var/data để giữ SQLite không bị reset khi deploy lại.
